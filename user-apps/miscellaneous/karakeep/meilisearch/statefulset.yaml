@@ -47,6 +47,8 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
           env:
+            - name: MEILI_UPGRADE_DB
+              value: "true"
             - name: MEILI_NO_ANALYTICS
               value: "true"
           volumeMounts:
