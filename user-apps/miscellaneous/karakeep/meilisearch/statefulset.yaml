@@ -29,7 +29,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: meilisearch
-          image: getmeili/meilisearch:v1.58.0
+          image: getmeili/meilisearch:v1.59.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 7700
@@ -47,6 +47,8 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
           env:
+            - name: MEILI_UPGRADE_DB
+              value: "true"
             - name: MEILI_NO_ANALYTICS
               value: "true"
           volumeMounts:
