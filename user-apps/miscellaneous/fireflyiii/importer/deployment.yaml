@@ -28,7 +28,7 @@ spec:
         netpol.cilium.io/ingress-from-keda-http: "true"
     spec:
       containers:
-      - image: fireflyiii/data-importer:version-2.3.5
+      - image: fireflyiii/data-importer:version-2.3.6
         name: fireflyiii-importer
         env:
         - name: FIREFLY_III_URL
