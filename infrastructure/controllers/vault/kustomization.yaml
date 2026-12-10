@@ -1,0 +1,47 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: vault
+
+resources:
+  - namespace.yaml
+  - cilium-netpol.yaml
+  - http-route.yaml
+  # Re-enable with the Vault TLS listener after Cilium issue #49422 is fixed.
+  # - certificate.yaml
+  # - backend-tls-policy.yaml
+
+helmCharts:
+  - name: vault
+    repo: https://helm.releases.hashicorp.com
+    version: 0.35.0
+    releaseName: vault
+    namespace: vault
+    valuesFile: values.yaml
+
+patches:
+  - target:
+      version: v1
+      kind: Pod
+      name: vault-server-test
+    patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: vault-server-test
+  # To the statefulset "vault", add the label for Cilium Network Policies
+  - target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: vault
+    patch: |-
+      - op: add
+        path: /spec/template/metadata/labels/netpol.cilium.io~1egress-to-kube-apiserver
+        value: "true"
+      - op: add
+        path: /spec/template/metadata/labels/netpol.cilium.io~1ingress-from-ingress
+        value: "true"
+      - op: add
+        path: /spec/template/metadata/labels/netpol.cilium.io~1ingress-from-prometheus
+        value: "true"

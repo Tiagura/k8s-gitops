@@ -1,0 +1,116 @@
+# Re-enable backend TLS only after the Cilium/Envoy issue is fixed:
+# https://github.com/cilium/cilium/issues/49422
+# Related PR: https://github.com/cilium/cilium/pull/48895
+#
+# Set this chart value:
+# global:
+#   tlsDisable: false
+#
+# In server.standalone.config, use this listener:
+# listener "tcp" {
+#   tls_disable = 0
+#   address = "[::]:8200"
+#   tls_cert_file = "/vault/userconfig/vault-server-tls/tls.crt"
+#   tls_key_file = "/vault/userconfig/vault-server-tls/tls.key"
+# }
+#
+# Add these values under server to mount the cert-manager-created Secret:
+# volumes:
+#   - name: vault-server-tls
+#     secret:
+#       secretName: vault-server-tls
+# volumeMounts:
+#   - name: vault-server-tls
+#     mountPath: /vault/userconfig/vault-server-tls
+#     readOnly: true
+global:
+  tlsDisable: true
+
+injector:
+  # ESO talks to Vault directly, so application-side Vault Agent injection is unused.
+  enabled: false
+
+server:
+  
+  updateStrategyType: RollingUpdate
+
+  logLevel: info
+  logFormat: standard
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  ingress:
+    enabled: false
+  httproute:
+    enabled: false  # handled by the http-route.yaml resource instead of the Helm chart
+
+  authDelegator:
+    # Allows Vault to validate ESO service-account tokens through Kubernetes TokenReview.
+    enabled: true
+
+  priorityClassName: platform-critical
+
+  dataStorage:
+    enabled: true
+    size: 5Gi
+    mountPath: "/vault/data"
+    accessMode: ReadWriteOnce
+    labels:
+      recurring-job.longhorn.io/source: enabled
+      recurring-job-group.longhorn.io/critical: enabled
+      recurring-job-group.longhorn.io/default: disabled
+
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+
+  auditStorage:
+    enabled: true
+    size: 5Gi
+    mountPath: "/vault/audit"
+    accessMode: ReadWriteOnce
+    labels:
+      recurring-job.longhorn.io/source: enabled
+      recurring-job-group.longhorn.io/important: enabled
+      recurring-job-group.longhorn.io/default: disabled
+
+  standalone:
+    enabled: true
+    config: |
+      ui = true
+      api_addr = "https://secrets.tamhomelab.com"
+
+      listener "tcp" {
+        tls_disable = 1
+        address = "[::]:8200"
+
+        telemetry {
+          unauthenticated_metrics_access = true
+        }
+      }
+
+      storage "file" {
+        path = "/vault/data"
+      }
+
+      telemetry {
+        prometheus_retention_time = "30s"
+        disable_hostname = true
+      }
+      
+  ha:
+    enabled: false
+
+  statefulSet:
+    annotations:
+      reload.stakater.com/auto: "true"
+
+ui:
+  enabled: true
+  serviceType: ClusterIP

@@ -1,0 +1,23 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: egress-to-vault-metrics
+spec:
+  description: Allow egress to Vault for metrics scraping.
+  endpointSelector:
+    matchLabels:
+      netpol.cilium.io/egress-to-vault-metrics: "true"
+
+  egress:
+    - toServices:
+      - k8sService:
+          serviceName: vault
+          namespace: vault
+      toPorts:
+        - ports:
+          - port: "8200"
+            protocol: TCP
+          rules:
+            http:
+              - method: GET
+                path: "/v1/sys/metrics"

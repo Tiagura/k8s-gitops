@@ -16,3 +16,4 @@ resources:
   - egress-to-redis-db-metrics.yaml
   - egress-to-redis-operator-metrics.yaml
   - egress-to-tailscale-node-metrics.yaml
+  - egress-to-vault-metrics.yaml

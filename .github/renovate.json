@@ -59,8 +59,8 @@
       "prCreation": "immediate"
     },
     {
-      "matchFileNames": [
-        "infrastructure/controllers/argocd/**", 
+      "matchFileNames": [ 
+        "infrastructure/controllers/vault/**",
         "infrastructure/databases/cloudnative-pg/**", 
         "infrastructure/databases/cloudnative-pg-apps-databases/**",
         "infrastructure/networking/cilium/**",

@@ -10,9 +10,11 @@ spec:
       netpol.cilium.io/egress-to-vault: "true"
 
   egress:
-    - toCIDR:
-      - 10.10.20.51/32
+    - toServices:
+      - k8sService:
+          serviceName: vault
+          namespace: vault
       toPorts:
         - ports:
-            - port: "443"
-              protocol: TCP
+          - port: "8200"
+            protocol: TCP

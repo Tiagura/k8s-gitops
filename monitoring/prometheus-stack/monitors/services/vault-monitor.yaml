@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    app.kubernetes.io/name: vault
+  name: vault-metrics
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: vault
+      app.kubernetes.io/name: vault
+      vault-internal: "true"
+  namespaceSelector:
+    matchNames:
+    - vault
+  endpoints:
+  - interval: 30s
+    params:
+      format:
+      - prometheus
+    path: /v1/sys/metrics
+    port: http
+    scheme: http
+    scrapeTimeout: 10s
+    tlsConfig:
+      insecureSkipVerify: true

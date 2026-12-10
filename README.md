@@ -92,6 +92,7 @@ This repository contains the configuration and manifests for a **GitOps-driven K
 |------|------|---------|
 | <img src="https://raw.githubusercontent.com/cert-manager/cert-manager/refs/heads/master/logo/logo-small.png" width="50"/> | [Cert-Manager](https://cert-manager.io/) | Automated TLS certificate management |
 | <img src="https://raw.githubusercontent.com/external-secrets/external-secrets/refs/heads/main/assets/eso-round-logo.svg" width="50"/> | [External Secrets](https://github.com/external-secrets/external-secrets) | Syncs secrets from external providers into Kubernetes |
+| <img src="https://raw.githubusercontent.com/hashicorp/vault/refs/heads/main/ui/public/favicon.png" width="50"/> | [HashiCorp Vault](https://developer.hashicorp.com/vault) | Secret Management |
 
 #### Storage and Databases
 

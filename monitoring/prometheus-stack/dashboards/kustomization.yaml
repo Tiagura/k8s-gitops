@@ -13,3 +13,4 @@ resources:
   - redis-cluster-dashboard.yaml
   - redis-operator-dashboard.yaml
   - tailscale-dashboard.yaml
+  - vault-dashboard.yaml

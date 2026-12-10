@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: vault-netpol
+spec:
+  description: >
+    Allow ingress traffic to secret vault from selected pods.
+    Ingress from:
+      - ESO Server
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: vault
+      component: server
+  ingress:
+    - fromEndpoints:
+      - matchLabels:
+          app.kubernetes.io/instance: external-secrets
+          app.kubernetes.io/name: external-secrets
+          k8s:io.kubernetes.pod.namespace: eso

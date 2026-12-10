@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vault-server
+spec:
+  secretName: vault-server-tls
+  issuerRef:
+    name: ingress-cluster-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
+  dnsNames:
+    - secrets.tamhomelab.com

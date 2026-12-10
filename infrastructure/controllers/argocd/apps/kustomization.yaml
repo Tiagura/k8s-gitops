@@ -10,13 +10,14 @@ resources:
   - cilium-app.yaml
   - cert-manager-app.yaml
   - external-secrets-app.yaml
+  - vault-app.yaml
   # Wave 1: Storage components
   - longhorn-app.yaml
   - openebs-app.yaml
-  # Wave 2: ArgoCD, gateway, and cert-manager
+  # Wave 2: ArgoCD and gateway
   - argocd-app.yaml
   - gateway-app.yaml
-  # Wave 3: Monitoring Stack
+  # Wave 3: Vault migration test and monitoring
   - monitoring-applicationset.yaml
   # Wave 4: Rest of infrastructure components
   - arc-applicationset.yaml

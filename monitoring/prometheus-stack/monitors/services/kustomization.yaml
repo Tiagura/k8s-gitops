@@ -7,3 +7,4 @@ resources:
   - pocket-id-monitor.yaml
   - redis-standalone-monitor.yaml
   - redis-cluster-monitor.yaml
+  - vault-monitor.yaml

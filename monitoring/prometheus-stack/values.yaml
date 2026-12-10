@@ -311,6 +311,7 @@ prometheus:
         netpol.cilium.io/egress-to-redis-operator-metrics: "true"
         netpol.cilium.io/egress-to-reloader-metrics: "true"
         netpol.cilium.io/egress-to-tailscale-node-metrics: "true"
+        netpol.cilium.io/egress-to-vault-metrics: "true"
     # Data retention
     retention: 7d
     retentionSize: 5GB
