@@ -16,19 +16,20 @@ spec:
     metadata:
       labels:
         app: pocket-id
-        netpol.cilium.io/egress-deny: "true"
+        netpol.cilium.io/egress-to-kube-dns: "true"
+        netpol.cilium.io/egress-to-public-ips: "true"
         netpol.cilium.io/ingress-from-ingress: "true"
         netpol.cilium.io/ingress-from-prometheus: "true"
     spec:
       priorityClassName: application-critical
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
       containers:
         - name: pocket-id
-          image: ghcr.io/pocket-id/pocket-id:v3.1.0
+          image: ghcr.io/pocket-id/pocket-id:v3.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 1411
@@ -53,6 +54,8 @@ spec:
           volumeMounts:
             - name: pocket-id-data
               mountPath: /app/data
+            - name: pocket-id-cache
+              mountPath: /app/cache
           livenessProbe:
             httpGet:
               path: /healthz
@@ -81,6 +84,9 @@ spec:
             capabilities:
               drop:
                 - ALL
+      volumes:
+        - name: pocket-id-cache
+          emptyDir: {}
   volumeClaimTemplates:
     - metadata:
         name: pocket-id-data

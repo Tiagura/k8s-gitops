@@ -14,7 +14,7 @@ data:
   ANALYTICS_DISABLED: "true"
   ICON_LIBRARY_URL: "disabled"
   # Database and file storage
-  DB_CONNECTION_STRING: "data/pocket-id.db"
+  DB_CONNECTION_STRING: "data"
   FILE_BACKEND: "filesystem"
   UPLOAD_PATH: "data/uploads"
   # Security
@@ -40,7 +40,7 @@ data:
   # Overriding the UI configuration
   UI_CONFIG_DISABLED: "false"
   # Email
-  EMAIL_VERIFICATION_ENABLED: "false"
+  EMAIL_VERIFICATION: "disabled"
   # LDAP
   LDAP_ENABLED: "false"
   # Observability
@@ -52,5 +52,3 @@ data:
   # OTEL_EXPORTER_OTLP_ENDPOINT: "http://localhost:4318"
   # Other settings
   TZ: "Europe/Lisbon"
-  PUID: "1000"
-  PGID: "1000"
