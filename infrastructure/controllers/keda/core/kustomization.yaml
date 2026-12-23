@@ -4,7 +4,7 @@ kind: Kustomization
 helmCharts:
   - name: keda
     repo: https://kedacore.github.io/charts
-    version: 2.21.1
+    version: 2.21.2
     namespace: keda
     releaseName: core
     includeCRDs: true
